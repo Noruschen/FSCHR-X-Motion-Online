@@ -1,0 +1,311 @@
+/* Die komplette Kundenseite hat einen eigenen Scrollbereich. So bleiben A und B unabhängig. */
+.kundenseite{position:relative;width:100%;height:100%;overflow:hidden;isolation:isolate;container:buehne / size;font:450 1rem/1.5 var(--text);color:var(--fg,#161b1c);background:var(--bg,#e8ebed);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;--rand:5.6cqw;--abstand:clamp(40px,8cqw,132px);--kopf:clamp(66px,10cqh,116px)}
+.kundenseite *,.kundenseite *::before,.kundenseite *::after{box-sizing:border-box}
+.kundenseite :where(button,a){color:inherit;cursor:pointer;touch-action:manipulation;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.kundenseite button{appearance:none;background:transparent;font:inherit;border:0;margin:0;padding:0}
+.kundenseite :where(button,a):hover{opacity:.78}
+.kundenseite :where(button,a):active{opacity:.62}
+.kundenseite :focus-visible{outline:3px solid var(--aktiv);outline-offset:4px}
+.kundenseite :where(h1,h2,h3,p,dl,dd,figure){margin:0;overflow-wrap:anywhere}
+.kundenseite :where(h1,h2,h3){text-wrap:balance;line-height:1}
+.kundenseite :where(h1,h2){font-family:var(--titel);font-weight:500;letter-spacing:-.048em}
+.kundenseite h1{font-size:clamp(42px,10cqw,180px);white-space:pre-line}
+.kundenseite h2{font-size:clamp(36px,5.6cqw,112px)}
+.kundenseite p{max-width:54ch;text-wrap:pretty;font-size:clamp(16px,1.42cqw,23px);line-height:1.56}
+.kundenseite :where(h1,h2,p)+p{margin-top:1.18em}
+.kundenseite img{display:block;max-width:100%;height:auto}
+.kundenseite nav{display:flex;align-items:center;font-size:clamp(14px,1.18cqw,20px);gap:clamp(18px,3.2cqw,53px)}
+.kundenseite nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:560}
+.kundenseite svg{flex-shrink:0}
+.kundenseite .webseite{position:absolute;inset:0;width:100%;height:100%;overflow:auto hidden;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;background:var(--bg);color:var(--fg);isolation:isolate;scroll-padding-block:14px;-webkit-overflow-scrolling:touch}
+.webseite::-webkit-scrollbar{display:none}
+.kundenseite .weiter,.kundenseite .rueck{display:inline-flex;align-items:center;justify-content:space-between;gap:1.7em;min-height:46px;font-size:clamp(15px,1.24cqw,22px);font-weight:600}
+.kundenseite .weiter{margin-top:clamp(20px,3.3cqw,54px);border-bottom:1px solid}
+.kundenseite .rueck svg{transform:rotate(180deg)}
+.kundenseite .weiter svg{transition:transform .23s}
+.kundenseite:not(.still) .weiter:hover svg{transform:translateX(4px)}
+.kundenseite .titelraum{position:relative;color:var(--farbe);isolation:isolate;cursor:text}
+.kundenseite .lettern{position:absolute;inset:0}
+.kundenseite .original{position:absolute;inset:0;display:flex;align-items:center;font-size:clamp(2rem,7cqw,10rem);line-height:.99;color:var(--farbe);overflow:hidden;white-space:pre-line;text-wrap:balance}
+.kundenseite .lesetext{opacity:0;pointer-events:none}
+.kundenseite .titelraum:has(:focus-visible){outline:2px solid var(--aktiv);outline-offset:2px}
+.kundenseite .subnav,.kundenseite footer{display:flex;align-items:center;justify-content:space-between;gap:1.4em;flex-wrap:wrap;min-height:var(--kopf);padding:14px var(--rand);font-size:clamp(14px,1.15cqw,22px);overflow-wrap:anywhere}
+.kundenseite .subnav{border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.kundenseite .subnav span{font-weight:710}
+.kundenseite footer{padding-block:34px;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.kundenseite footer span:first-child{font-size:1.24em;font-weight:720;letter-spacing:-.04em}
+.kundenseite footer a{padding-block:12px}
+.kundenseite .einsatz{position:relative;background:#112128;color:#edf4f3}
+.kundenseite .szenerie{display:grid;grid-template-columns:minmax(0,1.92fr) minmax(0,1fr);min-height:70cqh;align-items:stretch}
+.kundenseite .bereich{min-height:clamp(300px,43cqw,90cqh);position:relative;--fx-fit:cover}
+.kundenseite .beschreibung{align-self:center;padding:4.3cqw}
+.kundenseite .beschreibung p{color:#b7cfca;font-size:clamp(14px,1.15cqw,20px)}
+.kundenseite .beschreibung h2{font-size:clamp(27px,2.9cqw,60px);line-height:1.12;letter-spacing:-.036em;margin:.66em 0 1em}
+.kundenseite .beschreibung span{font-size:clamp(15px,1.23cqw,20px);display:block;color:#c8d8d7}
+.kundenseite:not(.still) .filmbahn{height:calc(100cqh + var(--weg)*100cqh)}
+.kundenseite .filmbahn .szenerie{position:sticky;top:0;min-height:100cqh}
+.kundenseite .bildfehlt{min-height:260px;background:repeating-linear-gradient(143deg,var(--aktiv) 0 8px,transparent 8px 16px)}
+.kundenseite.bearbeiten [data-slot]{cursor:pointer}
+.kundenseite.bearbeiten [data-slot]:is(:hover,[data-gewaehlt]){outline:2px dashed #8ef3df;outline-offset:-3px;box-shadow:inset 0 0 0 3px #07342d55}
+.kundenseite.bearbeiten [data-slot="wechsel"]:is(:hover,[data-gewaehlt]){outline-offset:3px}
+/* MARE */
+.kundenseite.uhr{--fg:#f2f4f0;--bg:#091722;color-scheme:dark;--rand:6cqw}
+.uhrfahrt,.festfahrt{height:190cqh;position:relative;--p:0}
+.uhr .uhrbild,.festival .festbild{width:100%;height:100cqh;position:sticky;top:0;isolation:isolate;overflow:hidden}
+.still .uhrfahrt,.still .festfahrt{height:100cqh}
+.uhr .uhrfoto,.uhr .uhrschatten{position:absolute;inset:0}
+.uhr .uhrfoto{background-size:cover;background-position:center;--fx-fit:cover}
+.uhr .uhrschatten{pointer-events:none;background:linear-gradient(90deg,#031019bd 0%,#04132380 24%,#08131c0a 58%,transparent 80%),linear-gradient(0deg,#02111b6e,transparent 37%),linear-gradient(#03071255,transparent 20%)}
+.uhr .kopf{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:var(--kopf);padding:0 var(--rand);text-shadow:0 1px 6px #02071285}
+.uhr .mare{display:inline-flex;align-items:center;gap:.41em;font:730 clamp(21px,2.04cqw,42px)/1 var(--text);letter-spacing:.15em;overflow-wrap:anywhere;max-width:53%;text-transform:uppercase}
+.uhr .mare svg{width:1.41em;height:auto}
+.uhr .mare svg path{vector-effect:non-scaling-stroke}
+.uhr .kopf nav{background:#0616228a;border-radius:30px;padding:0 1.5em;backdrop-filter:blur(16px);gap:1.65em}
+.uhr .uhrtext{position:absolute;bottom:15cqh;left:var(--rand);width:39%;opacity:clamp(0,1.06 - var(--p)*2.5,1);transform:translateY(calc(var(--p)*-12cqh))}
+.uhr .kicker{font:550 clamp(12px,1.03cqw,19px)/1.5 var(--text);letter-spacing:.14em;text-transform:uppercase;display:flex;gap:12px;align-items:center}
+.uhr .kicker i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--aktiv)}
+.uhr .titelraum{height:clamp(105px,15cqw,35cqh);width:105%;margin:.36cqh 0 .05cqh -1.05cqw}
+.uhr .uhrklein{display:flex;gap:1.3em;font-size:clamp(15px,1.3cqw,23px);font-weight:530;font-variant-numeric:tabular-nums}
+.uhr .uhrklein span+span{border-left:1px solid #ffffff6b;padding-inline-start:1.3em}
+.uhr .modelllink{min-height:52px;border-bottom-color:#c7d8da78;margin-top:clamp(18px,4.6cqh,58px);gap:3.2em}
+.uhr .modelllink svg{color:var(--aktiv)}
+.uhr .profil{position:absolute;left:var(--rand);bottom:11cqh;display:grid;opacity:clamp(0,var(--p)*2.9 - 1.6,1);pointer-events:none;font-size:clamp(15px,1.2cqw,22px)}
+.uhr .profil strong{display:block;margin-top:8px;font:400 6cqw/1 var(--titel)}
+.uhr .hinab{position:absolute;right:var(--rand);bottom:5cqh;border:1px solid #f6fbff66;background:#04131d50;display:grid;place-items:center;border-radius:50%;width:46px;height:46px}
+.uhr .hinab svg{transform:rotate(90deg)}
+.uhr :is(.werk,.daten){display:grid;grid-template-columns:1fr 1fr;gap:7cqw;align-items:center;min-height:85cqh;padding:var(--abstand) var(--rand)}
+.uhr .werk{background:#10242c}
+.uhr .werk .kaliber{width:100%;height:auto}
+.uhr .kicker+h2{margin-top:.45em}
+.uhr .werk h2,.uhr .daten h2{font-weight:370}
+.uhr .daten{background:#e5e9e3;color:#122632}
+.uhr .ufer{height:100%;min-height:60cqh}
+.uhr .ufer img{width:100%;height:100%;object-fit:cover}
+.uhr .angaben{margin-top:2rem;font-size:clamp(14px,1.28cqw,22px)}
+.uhr .angaben div{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding-block:.9rem;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.uhr .angaben dd{text-align:right;font-weight:650}
+.uhr .modell{display:grid;grid-template-columns:1fr 1.4fr;gap:4cqw;align-items:center;padding:var(--abstand) var(--rand)}
+.uhr .modell h1{font-weight:380;font-size:clamp(44px,6cqw,135px);margin-top:.29em}
+.uhr .explosion{height:clamp(340px,43cqw,74cqh);--fx-fit:cover}
+.uhr .manus{grid-column:2;color:#b8d0d6;font-size:15px}
+.uhr .modell section{grid-column:1/-1;max-width:820px}
+.uhr .modell .weiter{justify-self:start}
+/* Rohbau */
+.kundenseite.festival{--bg:#d9d7fa;--fg:#101746;--rand:4.7cqw}
+.festival .festkopf,.atelier .buero{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;min-height:var(--kopf);padding:0 var(--rand);gap:12px}
+.festival .festlogo,.atelier .buero span{font-size:clamp(21px,2.5cqw,46px);font-weight:730;letter-spacing:-.06em;overflow-wrap:anywhere;max-width:56%}
+.festival .festfahrt{height:157cqh}
+.festival .druckgrafik{position:relative;aspect-ratio:530/620;isolation:isolate;overflow:hidden}
+.festival .druckgrafik svg,.festival .druckgrafik img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.festival .druckgrafik:has(>img) svg,.festival .druckgrafik:has([data-zustand="aktiv"]) svg{mix-blend-mode:screen;opacity:.82}
+.kundenseite .lichtbild{position:relative;isolation:isolate}
+.kundenseite .lichtbild svg{pointer-events:none}
+.kundenseite .bildflaeche{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.kundenseite .bildflaeche:has([data-zustand="aktiv"]){pointer-events:auto}
+.kundenseite .bildflaeche>[data-szene]:not([data-zustand="aktiv"]){opacity:0}
+.kundenseite .lichtbild:has(.bildflaeche>[data-zustand="aktiv"])::after{display:none}
+.festival .festbild .druckgrafik{width:min(45cqw,65cqh);position:absolute;right:3cqw;top:calc(46cqh - min(26.32cqw,38cqh));rotate:14deg}
+/* Ein vollflächiges Foto hat vier Ecken, die über die runde Rosette hinausragen. */
+.festival .festbild .druckgrafik:has(>img,[data-szene]){width:min(37cqw,50cqh);right:6.5cqw;top:calc(48cqh - min(21.65cqw,29.25cqh));rotate:9deg}
+.festival .titelraum{position:absolute;width:min(62cqw,calc(94cqw - min(45cqw,65cqh)));height:62cqh;top:12cqh;left:2.8cqw;transform-origin:left top;transform:translateY(calc(-5cqh*var(--p))) scale(calc(1 - .59*var(--p)))}
+.festival .festdatum{position:absolute;display:flex;align-items:end;gap:3.7cqw;left:var(--rand);bottom:6cqh}
+.festival .festdatum strong{font-size:clamp(24px,3.5cqw,76px);letter-spacing:-.06em;line-height:.98}
+.festival .festdatum span{font-size:clamp(14px,1.45cqw,28px);line-height:1.26}
+.festival .festscroll{position:absolute;right:var(--rand);bottom:6cqh;font-size:clamp(16px,1.45cqw,25px);font-weight:650}
+.festival .programm,.festival .event{padding:var(--abstand) var(--rand)}
+.festival .programm{background:#141943;color:#e8e5fe;position:relative}
+.festival .datenzeile{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:5cqw}
+.festival .datenzeile h2,.festival .ort h2{font-family:var(--titel);font-size:clamp(39px,7.5cqw,156px);font-weight:790;letter-spacing:-.068em}
+.festival .datenzeile span{text-align:right;font-size:clamp(13px,1.42cqw,26px)}
+.festival .termin{display:grid;grid-template-columns:18% 1fr 19% 38px;gap:1cqw;align-items:center;padding:3.2cqw 0;border-block-start:2px solid}
+.festival .termin small{font-size:clamp(14px,1.3cqw,27px);font-variant-numeric:tabular-nums}
+.festival .termin span{font-size:clamp(26px,4cqw,85px);font-weight:560;letter-spacing:-.06em;line-height:1;overflow-wrap:anywhere}
+.festival .termin svg{width:100%;height:auto}
+.festival .termin:hover{color:#ff987a;opacity:1}
+.festival .ort,.festival .eventinhalt,.atelier .arbeiten{display:grid;grid-template-columns:1fr 1fr;gap:7cqw;align-items:center;padding:var(--abstand) var(--rand)}
+.festival .ort img{width:100%;aspect-ratio:1;object-fit:cover;mix-blend-mode:multiply}
+.festival .ort a{display:inline-flex;min-height:44px;align-items:center;margin-top:1.6em;border-bottom:1px solid}
+.festival .datumsband{display:flex;flex-wrap:wrap;gap:24px;font-size:clamp(17px,1.65cqw,29px);font-weight:580;border-bottom:2px solid;padding-bottom:1em}
+.festival .event h1{margin-top:.43em;font-weight:790}
+.festival .eventinhalt{padding:4cqw 0}
+/* Büro Falz */
+.kundenseite.atelier{--bg:#e7e8e3;--fg:#1f2324;--rand:4.8cqw}
+.atelier .buero i{display:inline-block;width:.87em;height:.87em;background:var(--aktiv);clip-path:polygon(0 0,100% 0,40% 48%,100% 48%,0 100%,0 57%,35% 33%,0 33%);margin-right:.3em}
+.atelier .bogen{padding:var(--kopf) var(--rand) 7cqh;min-height:100cqh;position:relative;display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:5cqw}
+.atelier .faltblatt{height:clamp(310px,48cqw,72cqh);--fx-fit:cover;position:relative}
+.atelier .titelraum{height:14cqw;width:106%;margin-left:-1cqw}
+.atelier .lauf,.atelier .greif{font-size:clamp(13px,1.15cqw,21px);font-weight:610}
+.atelier .greif{position:absolute;bottom:3.5cqh;left:var(--rand)}
+.atelier .arbeiten{background:#c9d3f1}
+.atelier .arbeiten h2{margin-top:.46em;overflow-wrap:anywhere}
+.atelier .rasterkunst{position:relative;background:var(--aktiv);isolation:isolate;overflow:hidden}
+.atelier .rasterkunst img{display:block;mix-blend-mode:luminosity;width:100%;aspect-ratio:1.4;object-fit:cover}
+.atelier .rasterkunst::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(112deg,#eaf2fa 0 1px,transparent 1px 5px);mix-blend-mode:soft-light}
+.atelier .bueroabschnitt{padding:var(--abstand) var(--rand)}
+.atelier .bueroabschnitt h2{font-size:clamp(48px,12cqw,224px);margin-top:.32em}
+.atelier .bueroabschnitt p:last-child{max-width:34ch;font-size:clamp(22px,2.9cqw,60px);line-height:1.23;letter-spacing:-.046em}
+.atelier .bericht{padding:var(--abstand) var(--rand)}
+.atelier .bericht h1{margin:.3em 0 .5em}
+.atelier .bericht article{display:grid;grid-template-columns:1fr 1fr;gap:5cqw;margin:5cqw 0}
+.atelier .bericht .faltblatt{height:clamp(340px,54cqw,84cqh)}
+@container buehne (max-aspect-ratio: 1/1){
+  .uhr .uhrtext{width:85%;bottom:7cqh}
+  .uhr .uhrschatten{background:linear-gradient(0deg,#03111bfd 0%,#081727b5 27%, transparent 53%),linear-gradient(#020d1b91,transparent 17%)}
+  .uhr .titelraum{height:clamp(76px,28cqw,19cqh);width:99%;margin:.55cqh 0 .5cqh -1.75cqw}
+  .uhr .modelllink{margin-top:2cqh;min-height:44px}
+  .uhr .hinab{bottom:7.2cqh}
+  .uhr .profil{bottom:15cqh}
+  .uhr .profil strong{font-size:12cqw}
+  .uhr .kopf nav{background:none;padding:0;backdrop-filter:none}
+  .uhr .kopf{text-shadow:0 1px 5px #001}
+  .festival .festbild .druckgrafik{top:37.8cqh;width:min(76cqw,39cqh);right:-6cqw}
+  .festival .titelraum{width:95%;top:9cqh;left:2cqw;height:38cqh}
+  .festival .festbild .druckgrafik:has(>img,[data-szene]){width:min(74cqw,30.5cqh);right:6.4cqw;top:42.5cqh}
+  .festival .festbild:has(.druckgrafik>img,.druckgrafik [data-szene]) .titelraum{height:31cqh}
+  .festival .festdatum{bottom:13cqh;gap:5cqw}
+  .festival .festscroll{bottom:4cqh;left:var(--rand);right:auto}
+  .atelier .bogen{display:flex;flex-direction:column;gap:3.5cqh;align-items:stretch;padding-bottom:8cqh;justify-content:center}
+  .atelier .bogen .faltblatt{height:42cqh}
+  .atelier .titelraum{width:96%;height:clamp(76px,18cqw,17cqh);margin-left:-1.7cqw}
+  .atelier .greif{position:static;order:-1}
+}
+@container buehne (max-width:740px){
+  .kundenseite .szenerie{grid-template-columns:1fr;min-height:auto}
+  .kundenseite .bereich{min-height:55cqh}
+  .kundenseite .beschreibung{padding:29px var(--rand) 40px}
+  .kundenseite .beschreibung h2{font-size:clamp(23px,6.5cqw,38px)}
+  .kundenseite footer{gap:10px 20px;padding-block:22px}
+  .kundenseite footer span:nth-child(2){width:100%;order:1}
+  .uhr :is(.werk,.daten,.modell),.festival :is(.ort,.eventinhalt),.atelier :is(.arbeiten,.bericht article){display:flex;flex-direction:column;align-items:stretch;gap:29px}
+  .uhr .ufer{min-height:0;height:46cqh}
+  .uhr .explosion{height:50cqh}
+  .uhr .manus{margin-top:-12px}
+  .uhr .modell .weiter{align-self:flex-start}
+  .uhr .kicker{font-size:11px}
+  .uhr .mare{font-size:20px}
+  .uhr .mare svg{width:25px}
+  .festival .datenzeile{display:grid;margin-bottom:9cqw}
+  .festival .datenzeile span{text-align:left}
+  .festival .termin{grid-template-columns:1fr 1fr 25px;gap:12px;padding:24px 0}
+  .festival .termin span{grid-area:1/1/2/3}
+  .festival .termin small:first-child{grid-area:2/1}
+  .festival .termin small:nth-child(3){grid-area:2/2}
+  .festival .termin svg{grid-area:1/3}
+  .festival .datumsband{gap:10px 20px}
+  .festival .eventinhalt{padding:8cqw 0}
+  .festival .event .druckgrafik{height:42cqh}
+  .atelier .bericht article{margin:35px 0}
+}
+@container buehne (max-height:480px) and (min-aspect-ratio:1/1){
+  .kundenseite .kopf,.festival .festkopf,.atelier .buero{min-height:52px}
+  .uhr .uhrtext{bottom:7cqh}
+  .uhr .titelraum{height:29cqh}
+  .uhr .modelllink{min-height:36px;margin-top:2cqh}
+  .uhr .uhrklein{font-size:13px}
+  .festival .festdatum strong{font-size:20px}
+  .festival .festdatum span{font-size:12px}
+  .festival .titelraum{top:13cqh;height:58cqh}
+}
+@media(prefers-reduced-motion:reduce){.kundenseite *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+.kundenseite .webseite{overflow-anchor:none}
+@container buehne (max-width:530px) and (max-height:515px){
+  .uhr .uhrtext{width:76%;bottom:4cqh}
+  .uhr .uhrschatten{background:linear-gradient(80deg,#05111fd9,#04112355 66%,transparent),linear-gradient(0deg,#03111be8,transparent 56%)}
+  .uhr .titelraum{height:clamp(55px,23cqh,94px);width:100%;margin:.4cqh 0 .55cqh -1.4cqw}
+  .uhr .uhrklein{font-size:13px}
+  .uhr .modelllink{margin-top:2cqh;gap:1.7em;min-height:39px;font-size:14px}
+  .uhr .kopf nav{padding:0;gap:1em;background:transparent;backdrop-filter:none}
+  .uhr .hinab{width:40px;height:40px;bottom:5cqh}
+  .uhr .kopf{text-shadow:0 1px 5px #001;min-height:51px}
+  .uhr .profil strong{font-size:9cqw}
+  .atelier .bogen{padding-block:var(--kopf) 4cqh;gap:12px}
+  .atelier .bogen .faltblatt{height:43cqh}
+}
+@container buehne (max-width:555px) and (min-aspect-ratio:1/1){
+  .festival .festscroll{display:none}
+  .festival .festdatum{gap:12px}
+  .atelier .bogen{padding-block-end:max(36px,8cqh)}
+  .atelier .greif{bottom:9px}
+}
+@container buehne (max-height:272px){
+  .uhr .kicker,.uhr .uhrklein{display:none}
+  .uhr .uhrtext{bottom:3cqh}
+  .uhr .titelraum{height:33cqh}
+  .uhr .kopf,.atelier .buero,.festival .festkopf{min-height:45px}
+  .festival .festdatum{gap:10px;bottom:4cqh}
+  .festival .festscroll{display:none}
+  .festival .festdatum strong{font-size:clamp(14px,4cqw,21px)}
+}
+
+.uhr .kopf{background:linear-gradient(#01101d52,transparent)}
+.uhr .kopf nav{text-shadow:0 1px 3px #061421f0,0 1px 12px #031020ee}
+
+
+.uhr .makro{position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:1/1.08;background:#0c1e28}
+.uhr .makro img,.uhr .bauplan{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.uhr .makro button{position:absolute;inset:auto auto clamp(14px,2cqw,35px) clamp(14px,2cqw,35px);display:inline-flex;align-items:center;gap:11px;min-height:46px;padding:0 20px 0 14px;z-index:2;border:1px solid #e9f1f388;border-radius:32px;font-size:14px;font-weight:580;color:#f8f9f1;background:#081a22da;backdrop-filter:blur(16px)}
+.uhr .makro button::before{content:"";width:10px;height:10px;border:1.5px solid var(--aktiv);box-shadow:inset 0 0 0 2px #0b1a23;background:var(--aktiv);border-radius:50%}
+.uhr .makro button:hover{opacity:1;background:#18343f}
+.uhr .bauplan{background:#071720;display:grid;place-items:center;padding-bottom:46px}
+.uhr .bauplan[hidden]{display:none}
+.festival .festlogo svg{vertical-align:-.115em}
+.festival .ort img{mix-blend-mode:normal;aspect-ratio:4/4.4}
+.atelier .rasterkunst:has(.andruck){background:#bbbcb7}
+.atelier .rasterkunst img.andruck{mix-blend-mode:normal;aspect-ratio:4/4.3}
+.atelier .rasterkunst:has(.andruck)::after{display:none}
+
+/* Direkter Zugang zu einer Installation, freien Studie oder Materialprobe. */
+.kundenseite .einsatz{--sekundaer:#aec3cc;--seide:#284150;--farbe-aktiv:var(--aktiv);background:#071925;color:#eff3f4}
+.kundenseite.festival .einsatz{--sekundaer:#dde0ff;--seide:#555998;--farbe-aktiv:#ff865f;background:#161a4e;color:#eeedff}
+.kundenseite.atelier .einsatz{--sekundaer:#364441;--seide:#b7bcb4;--farbe-aktiv:var(--aktiv);background:#efede5;color:#151d20}
+.kundenseite .szenerie{min-height:100cqh;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+.kundenseite .bereich{min-height:0;isolation:isolate;position:relative;overflow:hidden}
+.kundenseite .bereich>[data-szene]{position:absolute!important;inset:0}
+.kundenseite .beschreibung{display:flex;flex-direction:column;align-self:stretch;justify-content:center;padding:clamp(18px,4cqw,110px) 3.5cqw;min-width:0}
+.kundenseite .beschreibung .sparte{display:flex;gap:.8em;align-items:center;color:var(--sekundaer);font-size:clamp(13px,1.14cqw,21px);line-height:1.35}
+.kundenseite .sparte:before{content:"";display:inline-block;flex:none;height:.59em;width:.59em;border-radius:50%;background:var(--farbe-aktiv)}
+.atelier .sparte:before{border-radius:0;transform:rotate(-16deg)}
+.festival .sparte:before{width:1em;height:.85em;clip-path:polygon(100% 0,50% 100%,0 0);border-radius:0}
+.kundenseite .beschreibung h2{font-size:clamp(31px,4cqw,96px);line-height:1.03;text-wrap:balance;margin:.54em 0 .48em;hyphens:auto}
+.festival .beschreibung h2{font-weight:820;letter-spacing:-.059em}
+.uhr .beschreibung h2{font-weight:380;font-size:clamp(35px,4.6cqw,110px)}
+.kundenseite .beschreibung .bedienen{font-size:clamp(16px,1.43cqw,28px);color:var(--sekundaer);line-height:1.45;max-width:34ch}
+.kundenseite .blicklink{display:grid;align-items:center;grid-template-columns:clamp(68px,6.8cqw,156px) 1fr 22px;gap:1.2cqw;padding-block:clamp(12px,1.52cqw,35px);border-block:1px solid var(--seide);margin-block-start:clamp(26px,6cqh,140px);line-height:1.23}
+.kundenseite .blicklink span{font:580 clamp(14px,1.19cqw,23px)/1.35 var(--text);color:inherit}
+.kundenseite .blicklink img{aspect-ratio:1.5;height:auto;width:100%;object-fit:cover}
+.kundenseite .blicklink svg{color:var(--farbe-aktiv);transform:rotate(-36deg)}
+.kundenseite .einblick{padding:var(--abstand) var(--rand);display:grid;gap:clamp(24px,4cqw,90px) 5cqw;align-items:start;grid-template-columns:1.5fr 1fr}
+.kundenseite .blickkopf{grid-column:span 2}
+.kundenseite .blickkopf p{font-weight:540;font-size:clamp(14px,1.35cqw,26px);margin-bottom:2.3cqw}
+.kundenseite .blickkopf h1{font-weight:460;font-size:clamp(38px,6.45cqw,138px);line-height:1.01;letter-spacing:-.048em}
+.festival .blickkopf h1{font-weight:805}
+.kundenseite .einblick figure img{width:100%;height:auto;aspect-ratio:1.5;object-fit:cover}
+.kundenseite .einblick figcaption{margin-top:1em;font-size:clamp(13px,1.1cqw,22px)}
+.kundenseite .blicktext p{font-size:clamp(18px,1.75cqw,42px);line-height:1.43;letter-spacing:-.019em}
+.festival .veranstaltung img{width:100%;height:auto;aspect-ratio:1.5;object-fit:cover}
+@container buehne (max-width:800px) and (orientation:portrait){
+  .kundenseite .szenerie{grid-template-columns:100%;grid-template-rows:minmax(51cqh,1fr) auto}
+  .kundenseite .beschreibung{padding:clamp(18px,3.6cqh,36px) var(--rand) clamp(54px,7.5cqh,95px)}
+  .kundenseite .beschreibung h2{font-size:clamp(28px,9.1cqw,68px);margin:.38em 0 .21em}
+  .kundenseite .beschreibung .sparte{font-size:clamp(13px,3.55cqw,20px)}
+  .kundenseite .beschreibung .bedienen{font-size:clamp(15px,4cqw,23px);max-width:100%;line-height:1.39}
+  .kundenseite .blicklink{margin-top:clamp(15px,2.8cqh,40px);gap:3.4cqw;padding-block:1.5cqh;grid-template-columns:18cqw 1fr 22px}
+  .kundenseite .einblick{display:flex;flex-direction:column;align-items:stretch}
+  .kundenseite .blickkopf h1{font-size:clamp(38px,10.2cqw,82px);margin-top:.3em}
+  .kundenseite .blicktext p{font-size:clamp(18px,4.6cqw,27px)}
+}
+@container buehne (orientation:landscape) and (max-width:980px){
+  .kundenseite .szenerie{grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);grid-template-rows:auto}
+  .kundenseite .beschreibung{padding:3cqh 2.55cqw 12cqh}
+  .kundenseite .beschreibung h2{font-size:clamp(23px,4.1cqw,42px);margin:.36em 0}
+  .kundenseite .beschreibung .bedienen{font-size:clamp(14px,1.7cqw,18px);line-height:1.3}
+  .kundenseite .blicklink{margin-top:4cqh;padding-block:2cqh;gap:1.5cqw;grid-template-columns:6cqw 1fr 20px}
+}
+@container buehne (max-width:540px) and (max-height:520px){
+  .kundenseite .szenerie{grid-template-columns:100%;grid-template-rows:minmax(60cqh,180px) auto}
+  .kundenseite .beschreibung{padding:22px var(--rand) 50px}
+  .kundenseite .beschreibung h2{font-size:27px}
+  .kundenseite .blicklink{grid-template-columns:60px 1fr 20px}
+}
+@media(prefers-reduced-motion:reduce){.kundenseite .weiter svg{transition:none}}
