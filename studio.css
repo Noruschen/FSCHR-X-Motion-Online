@@ -39,11 +39,11 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden}
 .kopfzeile .marke span{border-left:1px solid var(--kante);padding-left:14px;color:#d4e5e1;font-weight:540;font-size:14px;letter-spacing:-.02em}
 #leiste,#aktionen,#verlauf{display:flex;gap:2px;align-items:center}
 #leiste button{padding-inline:clamp(9px,1.2vw,24px);letter-spacing:-.012em;font-size:14px;font-weight:580;min-height:43px}
-#leiste .anprobieren{color:#a6eedc}
+#leiste .entdecken{color:#a6eedc}
 #leiste [aria-pressed=true]{color:var(--tiefe);background:var(--see);font-weight:680}
 #aktionen .bewegung{font-size:12px;color:var(--leise);background:transparent;min-width:127px}
 #aktionen .bewegung[aria-pressed=true] svg{color:var(--see)}
-#aktionen .projekt{border:1px solid #547579;margin-left:6px;padding-inline:14px}
+#aktionen .kunde,#aktionen .zurueck{border:1px solid #547579;margin-left:6px;padding-inline:14px}
 #aktionen .symbol{color:var(--leise)}
 #aktionen .symbol[aria-pressed=true]{color:var(--see)}
 #studio.kunde-aktiv{display:block;--unten:0px}
@@ -137,38 +137,27 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden}
 .auswahl button{width:100%;padding:5px 8px;grid-template-columns:67px minmax(0,1fr) 18px}
 .auswahl img{width:67px;height:44px;object-fit:cover;border-radius:4px}
 .entwuerfe{display:grid;gap:9px}
-.entwuerfe h4{margin-top:13px}
-.entwuerfe small{font-size:11px;text-align:right}
-.entwuerfe [data-do^=draft]{grid-template-columns:minmax(0,1fr) auto 18px;min-height:46px}
+.entwuerfe h4{margin:3px 0 2px}
+.entwuerfe small{display:block;font-size:11px;color:var(--leise);margin-top:4px;font-weight:470}
+.entwuerfe img{object-fit:cover;border-radius:4px}
+.entwuerfe [data-do^=draft]{grid-template-columns:57px minmax(0,1fr) 18px;min-height:46px}
+.entwuerfe [data-do="draft:entwurf"]{display:flex;justify-content:center;column-gap:8px;background:transparent;color:var(--leise);border:0;font-size:12px}
+#felder :is(#exporttitel,#codeziel):focus-visible{outline:2px solid var(--see);outline-offset:3px}
+#editor[data-panel=projekt] .formular{gap:13px}
 #codefeld:empty,#aufnahmeausgabe:empty,.entwuerfe:empty{display:none}
 #codefeld textarea{font-family:ui-monospace,monospace;font-size:13px}
 #aufnahmeausgabe>*{display:block;max-width:100%;max-height:38dvh;margin-bottom:12px}
 #aufnahmeausgabe a{text-align:center;padding:10px}
-.suche{display:flex;gap:7px;align-items:center;position:relative}
-.suche>svg{position:absolute;left:11px;pointer-events:none;color:var(--leise)}
-.suche input[name=suche]{padding-left:38px}
-.filter{margin:13px 0 15px;display:flex;gap:4px;flex-wrap:wrap}
-.filter button{padding:6px 10px;min-height:36px;font-size:12px;border:1px solid var(--kante)}
-.filter button[aria-pressed=true]{background:var(--see);color:var(--tiefe);border-color:var(--see)}
-#treffer{color:var(--leise);font-size:12px;margin:12px 0 7px;font-variant-numeric:tabular-nums}
-#auswahl{display:grid;gap:0}
-.karte{display:flex;align-items:center;min-height:90px;gap:5px;border-bottom:1px solid var(--kante)}
-.karte .probe{display:flex;align-items:center;text-align:left;padding:7px 0;gap:13px;justify-content:flex-start;flex:1;overflow:hidden}
-.vorschau{position:relative;isolation:isolate;display:block;width:35%;aspect-ratio:1.6;flex:none;border-radius:5px;background:var(--tiefe);overflow:hidden}
-.vorschau img,.miniatur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.miniatur{pointer-events:none}
-.kartenname{display:grid;gap:6px}
-.kartenname b{font-size:14px;font-weight:645;letter-spacing:-.01em}
-.kartenname small{font-size:11.5px;color:var(--leise);font-weight:490}
-.karte .symbol{color:#9dbfbc}
-.karte.aktuell{background:#164549}
-.karte .symbol[aria-pressed=true]{background:transparent;color:var(--see)}
-.leer{padding:17px 0}
 @media(hover:hover){
   .werkzeug button:not(:disabled,[aria-pressed=true]):hover,.werkzeug .gruppe summary:hover,#aktionen .bewegung:hover,#raus:hover{background:#21494e}
-  .werkzeug :is(.haupt,#leiste .anprobieren):not(:disabled):hover{background:#bef3e5;color:var(--tiefe)}
+  .werkzeug :is(.haupt,#leiste .entdecken):not(:disabled):hover{background:#bef3e5;color:var(--tiefe)}
   .werkzeug :is(input,textarea,select):hover{border-color:#7b9a9a}
   .werkzeug .probe:hover{color:var(--see)}
+}
+@media(min-width:1300px){
+  .kopfzeile{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  .kopfzeile .marke{justify-self:start}
+  #aktionen{justify-self:end}
 }
 @media(max-width:1250px){
   .kopfzeile .marke span{display:none}
@@ -179,7 +168,7 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden}
   #aktionen .bewegung{min-width:41px}
   #aktionen .bewegung span,#aktionen .gross{display:none}
   #leiste button{padding-inline:8px;gap:6px}
-  #aktionen .projekt{padding-inline:10px}
+  #aktionen .kunde,#aktionen .zurueck{padding-inline:10px}
   #editor{width:340px}
 }
 @media(max-width:860px){
@@ -188,15 +177,14 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden}
   .kopfzeile .marke{padding-inline:4px}
   .kopfzeile .marke b{font-size:16.5px}
   #aktionen .bewegung{padding-inline:9px}
-  #aktionen .projekt{margin-left:4px;font-size:12px;padding-inline:11px}
+  #aktionen :is(.kunde,.zurueck){margin-left:4px;font-size:12px;padding-inline:11px}
   #aktionen .symbol,#aktionen .bewegung{min-width:44px;min-height:44px}
-  #leiste{position:fixed;z-index:20;inset:auto 0 0;display:grid;grid-template-columns:.88fr .8fr 1.12fr 1.2fr;gap:0;height:var(--unten);padding:3px max(4px,var(--rechts)) calc(var(--boden) + 3px) max(4px,var(--links));background:var(--teich);border-top:1px solid var(--kante)}
+  #leiste{position:fixed;z-index:20;inset:auto 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;height:var(--unten);padding:3px max(4px,var(--rechts)) calc(var(--boden) + 3px) max(4px,var(--links));background:var(--teich);border-top:1px solid var(--kante)}
   #leiste button{height:100%;min-height:46px;gap:5px;flex-direction:column;font-size:clamp(10px,2.99vw,13px);line-height:1.14;letter-spacing:-.012em;padding:4px 0;white-space:nowrap}
   #leiste button svg{width:21px;height:21px}
   #raum{flex-direction:column}
   #buehne{min-height:0}
   #editor{width:100%;height:min(53%,490px);border:0;border-top:1px solid #7a9c9b;--luft:max(16px,4.45vw)}
-  #editor[data-panel=effekte]{height:min(71%,640px)}
   #editor[data-panel=projekt]{height:min(76%,700px)}
   #panelkopf{position:relative;padding:9px max(10px,var(--rechts)) 4px var(--luft)}
   #panelkopf h2{font-size:17px}
@@ -206,7 +194,6 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden}
   #felder{padding-block:13px}
   .werkzeug :is(input:is([type=text],[type=search]),select,textarea){font-size:16px}
   .werkzeug button{min-height:44px}
-  .filter button{min-height:39px}
   #hilfe,#vergleichsleiste,.szeneinfo{bottom:10px}
   #hilfe{font-size:12px;gap:7px}
   #hilfe button.symbol{min-height:38px;min-width:38px;width:38px}
@@ -225,9 +212,7 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden}
 }
 @media(min-width:530px) and (max-width:860px){
   .kopfzeile .marke span,#aktionen .bewegung span{display:inline}
-  #leiste{grid-template-columns:repeat(4,1fr)}
   #leiste button{flex-direction:row;gap:8px}
-  #auswahl{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 17px}
   .formular{max-width:590px;margin:auto}
 }
 @media(max-height:520px) and (max-width:860px) and (orientation:landscape){
@@ -238,15 +223,14 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden}
   #leiste button svg{display:none}
   #studio{--unten:var(--boden)}
   #raum{flex-direction:row}
-  #editor,#editor:is([data-panel=effekte],[data-panel=projekt]){width:min(47vw,352px);height:100%;--luft:12px;border-top:0}
-  #auswahl{grid-template-columns:1fr}
+  #editor,#editor[data-panel=projekt]{width:min(47vw,352px);height:100%;--luft:12px;border-top:0}
   #fuss{display:none}
   #panelkopf{padding:3px 10px}
   #panelkopf::before{display:none}
   #hilfe{left:auto;right:9%;transform:none}
 }
 @media(max-width:655px) and (max-height:520px) and (orientation:landscape){
-  #aktionen .ab,#aktionen .projekt span{display:none}
+  #aktionen .ab,#aktionen .kunde span{display:none}
   .kopfzeile .marke b{font-size:13px}
   #leiste button{font-size:10px;padding-inline:4px}
 }
@@ -256,6 +240,20 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden}
   .szeneinfo button.haupt svg{display:none}
   #modus .symbol{min-width:38px;width:38px}
   #modus button:not(.symbol){font-size:12px;padding-inline:4px}
+}
+/* Kapitel und Leselinks müssen auf kurzen Telefonen neben den Werkzeugen
+   erreichbar bleiben. Die Kundenansicht verwendet unverändert die ganze Bühne. */
+#studio:not(.kunde-aktiv) .einzeln[data-bereich=wechsel]{
+  display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);
+  box-sizing:border-box;padding-top:72px;background:var(--teich)
+}
+#studio:not(.kunde-aktiv) .einzeln[data-bereich=wechsel] .szeneinfo{
+  position:relative;inset:auto;transform:none;justify-self:center;margin-block:9px
+}
+@media(max-width:860px){
+  #studio:not(.kunde-aktiv) .einzeln[data-bereich=wechsel]{padding-top:64px}
+  #studio.offen .einzeln[data-bereich=wechsel]{padding-top:55px}
+  #studio:not(.kunde-aktiv) .einzeln[data-bereich=wechsel] .szeneinfo{margin-block:5px}
 }
 @media(prefers-reduced-motion:reduce){.werkzeug *,.werkzeug{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){.werkzeug button{border:1px solid ButtonText}.werkzeug [aria-pressed=true]{outline:2px solid Highlight}}
@@ -272,7 +270,7 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden}
   .szeneinfo h1{margin:0;margin-bottom:2px;font-size:13px}
   .szeneinfo .haupt{min-width:80px}
   .szeneinfo .haupt svg{display:none}
-  .kopfzeile button.projekt{min-height:40px}
+  .kopfzeile button.kunde{min-height:40px}
   #editor[data-panel=anprobe] .formular{gap:13px}
   #editor[data-panel=anprobe] [name=title]{height:59px;min-height:59px}
   .offen #editor:is([data-panel=detail],[data-panel=element]){height:49%}
@@ -296,3 +294,232 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden}
 .ohneprogramm img{display:block;width:min(100%,880px);height:auto}
 .ohneprogramm h1{letter-spacing:-.055em;margin:.7em 0 .2em;line-height:1.08}
 .ohneprogramm p{max-width:35em}
+
+/* Entdecken nutzt die ganze Bühne. Der Editor für die Beispielseiten bleibt schmal. */
+#suchfach:empty{display:none}
+#suchfach{min-width:0;flex:1}
+#editor[data-panel=effekte]{
+  --rand:max(2.45vw,22px);
+  --spalt:clamp(13px,1.35vw,26px);
+  position:absolute;inset:0;width:100%;height:100%;border:0;min-width:0
+}
+/* Die Seitengrösse bleibt beim Verlassen messbar. Die ausgelagerte Bühne liegt
+   ausserhalb des Sichtfeldes, ihre Szenen geben über IntersectionObserver die GPU frei. */
+.entdeckt #buehne{visibility:hidden;transform:translateX(-110%);pointer-events:none}
+.entdeckt #panelkopf{position:absolute;left:0;top:0;visibility:hidden;width:100%;height:0;min-height:0;padding:0;overflow:hidden;border:0}
+.entdeckt #rubrik{
+  position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;border:0
+}
+.entdeckt #verlauf{display:none}
+.entdeckt #felder{
+  padding:0 max(var(--rechts),var(--rand)) 30px max(var(--links),var(--rand));
+  background:var(--teich);scroll-padding-block:90px 16px;overflow-anchor:none
+}
+.galeriekopf{
+  display:flex;align-items:center;gap:12px;justify-content:space-between;
+  padding:19px 0 18px;position:sticky;top:0;z-index:3;background:var(--teich)
+}
+.suchzeile,.suche,.filter{display:flex;gap:7px;align-items:center;position:relative}
+.suchzeile{flex:auto}
+#treffer{color:var(--papier);font-size:clamp(16px,1.4vw,23px);font-weight:660;letter-spacing:-.03em;white-space:nowrap;line-height:1.2}
+.suche{flex:auto;max-width:340px;margin-left:clamp(6px,1vw,18px)}
+.suche>svg{position:absolute;z-index:2;left:12px;pointer-events:none;color:var(--leise)}
+.suche input[name=suche]{padding-left:39px;min-height:43px}
+.suche input::-webkit-search-cancel-button{display:none}
+.suche input:placeholder-shown+.leeren{display:none}
+.suchzeile .suche input[name=suche]:not(:placeholder-shown){padding-right:39px}
+.suchzeile .suche button.leeren,#suchfach .suche button.leeren{position:absolute;z-index:2;right:1px;height:40px;min-height:40px;min-width:38px;width:38px;border:0}
+.suchzeile .leeren svg{width:16px;height:16px}
+.suchzeile .symbol{border-color:var(--kante);min-height:43px;width:44px;color:var(--leise)}
+.suchzeile .symbol[aria-pressed=true]{color:var(--see);border-color:var(--see)}
+.filter{gap:5px}
+.filter button{padding:6px clamp(7px,.9vw,17px);min-height:43px;font-weight:550;font-size:clamp(12px,.93vw,15px);border-color:var(--kante);color:#d8eae7;white-space:nowrap}
+.filter button[aria-pressed=true]{background:var(--see);color:var(--tiefe);border-color:var(--see);font-weight:700}
+#auswahl{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:calc(var(--spalt)*1.1) var(--spalt);align-items:start
+}
+.leer{grid-column:1/-1;text-align:center;padding-top:clamp(24px,13dvh,200px)}
+.leer p{margin:0 auto 20px;max-width:32ch;font-size:16px;text-wrap:balance}
+.karte{min-width:0}
+#auswahl .karte:only-child{grid-column:1/-1;justify-self:center;width:min(100%,clamp(326px,160dvh - 365px,1000px))}
+#auswahl .karte:only-child .vorschau{aspect-ratio:1.6}
+.vorschau{
+  position:relative;isolation:isolate;display:block;width:100%;aspect-ratio:1.6;
+  border-radius:9px;background:var(--tiefe);overflow:hidden
+}
+.vorschau>picture img,.miniatur,.karte .startprobe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vorschau>picture img,.miniatur{pointer-events:none;user-select:none;-webkit-user-drag:none}
+.miniatur{font:initial;color:initial;opacity:0;transition:opacity .16s}
+.karte[data-live=aktiv] .miniatur{opacity:1}
+.karte button.startprobe{
+  display:flex;align-items:flex-end;justify-content:flex-start;padding:10px;background:transparent;
+  border:0;border-radius:inherit;touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;
+  box-shadow:inset 0 0 0 1px #e7fffa25
+}
+.startprobe span{
+  display:grid;place-items:center;width:29px;height:29px;font-size:0;
+  border-radius:50%;color:#f7fffd;background:#061d22ab;border:1px solid #effdfa54;
+  transition:opacity .17s
+}
+.startprobe span svg{fill:currentColor;margin-left:1px}
+.karte[data-live=laedt] .startprobe span{
+  color:var(--see);background:var(--tiefe);border-color:var(--see);border-right-color:transparent;
+  animation:laden .85s .18s linear infinite
+}
+.karte[data-live=laedt] .startprobe svg{opacity:0}
+@keyframes laden{to{transform:rotate(1turn)}}
+.karte[data-live=aktiv] .startprobe span,.ruhig .startprobe span{opacity:0}
+.karte[data-live=aktiv] .startprobe{cursor:grab;box-shadow:inset 0 0 0 2px var(--see)}
+.karte .startprobe:active{cursor:grabbing;box-shadow:inset 0 0 0 2px var(--see)}
+.karte button.startprobe:focus-visible{outline-offset:-4px;outline:3px solid white;box-shadow:inset 0 0 0 6px var(--tiefe)}
+.bildzeile{display:flex;align-items:center;padding-top:4px}
+.bildzeile .probe{justify-content:flex-start;text-align:left;flex:auto;padding:5px 0 5px 2px;min-height:48px}
+.kartenname{display:grid;gap:3px;min-width:0}
+.kartenname b{font-weight:665;font-size:clamp(15px,1.13vw,20px);line-height:1.24;letter-spacing:-.018em}
+.kartenname b svg{margin:-2px 0 0 1px;color:var(--leise)}
+.kartenname small{color:var(--leise);font-size:12px;font-weight:490}
+.bildzeile .symbol{color:#b3d2ce;min-height:44px;width:44px;min-width:44px;justify-content:flex-end;padding-right:5px}
+.bildzeile .symbol[aria-pressed=true]{color:var(--see);background:transparent}
+.karte:is(.aktuell,[data-live]) .kartenname b{color:var(--see)}
+@media(hover:hover){
+  .karte button.startprobe:not(:disabled):hover,.bildzeile .probe:not(:disabled):hover{background:transparent}
+  .bildzeile .probe:hover b svg{color:var(--see)}
+  .karte:hover .startprobe{box-shadow:inset 0 0 0 2px var(--see)}
+}
+
+/* Die Vorlagen sind echte Aufnahmen der drei eingebauten Websites. */
+.anpassen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);align-items:stretch;gap:9px}
+.anpassen button{min-height:44px;padding:7px 6px}
+.anpassen.mitbild{grid-template-columns:minmax(0,1fr)}
+.formular>.paar:has(>.feld+.paar){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.vorlagen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vorlagen button{max-width:100%;padding:2px;display:grid;grid-template-columns:minmax(0,1fr);gap:5px;background:var(--tiefe);border-color:var(--kante);font-size:12px;overflow:hidden}
+.vorlagen button img{display:block;width:100%;height:auto;border-radius:4px}
+.vorlagen button span{padding:0 0 4px}
+.vorlagen button[aria-pressed=true]{background:var(--see);color:var(--tiefe);font-weight:730;border-color:var(--see)}
+.formular .favoritenreihe{display:flex;gap:9px;text-align:left;min-height:55px;border-color:var(--kante);font-size:14px;font-weight:645}
+.favoritenreihe>svg:first-child{color:var(--see)}
+.favoritenreihe small{color:var(--leise);margin-left:3px}
+.favoritenreihe .motive{display:flex;margin-left:auto}
+.favoritenreihe img{border-radius:6px;object-fit:cover;margin-left:-9px;border:2px solid var(--teich)}
+
+@media(max-width:1180px){
+  #auswahl{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .galeriekopf{padding:14px 0}
+  #editor[data-panel=effekte]{--rand:18px}
+  .suche{margin-left:4px}
+}
+@media(max-width:1020px){
+  .galeriekopf{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+  .filter{display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+  .filter button{padding:4px;min-height:40px}
+  .suche{margin-left:auto}
+  .entdeckt #felder{scroll-padding-top:140px}
+}
+@media(max-width:860px){
+  .vorschau{aspect-ratio:1.1}
+  #editor[data-panel=effekte]{--rand:14px;--spalt:13px}
+  #editor[data-panel=anprobe]{height:min(61%,550px)}
+  #leiste button{font-size:clamp(11px,3.1vw,13px)}
+}
+@media(max-width:670px){
+  #auswahl{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px var(--spalt)}
+  #editor[data-panel=effekte]{--rand:12px;--spalt:10px}
+  .galeriekopf{gap:8px;padding:11px 0 12px}
+  .filter{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .filter button{min-height:39px;padding-inline:1px}
+  .suche{margin-left:4px;max-width:none}
+  .suche input[name=suche]{min-height:44px}
+  .entdeckt #felder{scroll-padding-top:168px}
+  .vorschau{border-radius:8px}
+  .karte button.startprobe{padding:8px}
+  .startprobe span{width:26px;height:26px}
+  .bildzeile{padding-top:1px}
+  .kartenname b{font-size:clamp(13px,3.58vw,16px)}
+  .kartenname small{font-size:11px}
+  .kartenname b svg{width:11px;height:11px}
+  .bildzeile .symbol svg{width:18px;height:18px}
+  #aktionen .kunde span{display:none}
+  #aktionen .kunde{min-width:44px;min-height:44px;padding:0 9px}
+}
+/* Bei kurzer Bühne schob die lange rechte Textspalte den Druckbogen unter
+   den Editor. Bild und Griff bleiben jetzt gemeinsam oben im sichtbaren Teil. */
+@container buehne (min-aspect-ratio:1/1) and (max-height:448px){
+  #studio.offen .atelier .bogen{
+    --dach:clamp(47px,20cqh,64px);
+    grid-template-columns:minmax(0,1.27fr) minmax(0,1fr);
+    padding-top:var(--dach);gap:3.5cqw;align-items:start
+  }
+  #studio.offen .atelier .bogen .faltblatt{height:max(72px,100cqh - var(--dach) - 29px)}
+  #studio.offen .atelier .bogen .greif{position:absolute;bottom:auto;top:max(119px,100cqh - 25px);font-size:clamp(11px,3.1cqw,14px)}
+  #studio.offen .atelier .bogen .titelraum{height:clamp(41px,12cqw,73px)}
+  #studio.offen .atelier .falzinfo p:not(.lauf){font-size:clamp(13px,3.3cqw,16px);line-height:1.4}
+  #studio.offen .atelier .falzinfo .weiter{min-height:40px;margin-top:8px}
+}
+@container buehne (min-aspect-ratio:1/1) and (max-height:310px){
+  #studio.offen .atelier .falzinfo{min-height:calc(100cqh - var(--dach) + 49px);display:flex;flex-direction:column}
+  #studio.offen .atelier .falzinfo .weiter{align-self:flex-start;margin-top:auto;padding-top:8px}
+}
+@container buehne (min-aspect-ratio:1/1) and (max-height:245px){
+  #studio.offen .atelier .bogen{grid-template-columns:minmax(0,1.06fr) minmax(0,1fr)}
+  #studio.offen .atelier .bogen .titelraum{height:clamp(36px,11cqw,62px)}
+  #studio.offen .atelier .falzinfo p:not(.lauf){line-height:1.34}
+}
+@media(max-width:530px) and (max-height:785px) and (orientation:portrait){
+  #editor[data-panel=anprobe] #felder{padding-top:8px}
+  #editor[data-panel=anprobe] .formular{gap:9px}
+  #editor[data-panel=anprobe] .feld:has([name=title]){gap:3px}
+  #editor[data-panel=anprobe] [name=title]{height:51px;min-height:51px;padding-block:3px;line-height:1.32}
+  .vorlagen button{gap:3px}
+  .vorlagen button img{height:clamp(38px,calc(31dvh - 162px),72px);object-fit:cover}
+}
+/* Im Hochformat teilt sich die Suche die Zeile mit der Marke.
+   Beim Schreiben darf sie deren Platz nutzen. */
+@media(max-width:670px) and (orientation:portrait),(max-width:670px) and (min-height:521px){
+  .entdeckt .kopfzeile{gap:7px;padding-inline:max(9px,var(--links)) max(9px,var(--rechts))}
+  .entdeckt .kopfzeile .marke span,.entdeckt #aktionen :is(.zurueck,.bewegung) span{display:none}
+  .entdeckt #aktionen .zurueck{width:44px;min-width:44px;min-height:44px;padding:0;margin:0}
+  .entdeckt .kopfzeile .marke{flex-shrink:0;padding-inline:3px}
+  #suchfach .suchzeile{gap:5px}
+  #suchfach .suche{min-width:0;margin:0}
+  #suchfach .suche>svg{left:9px}
+  #suchfach .suche input[name=suche]{padding:8px 4px 8px 32px;min-height:42px}
+  #suchfach .suche:has(input:not(:placeholder-shown))>svg{display:none}
+  #suchfach .suche input[name=suche]:not(:placeholder-shown){padding-inline:10px 38px}
+  #suchfach .symbol{width:44px;min-width:44px;min-height:44px}
+  #suchfach #treffer{position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px}
+  .entdeckt .kopfzeile:has(#effektsuche:focus) .marke{display:none}
+  .entdeckt .galeriekopf{padding:9px 0 10px}
+  .entdeckt #felder{scroll-padding-top:110px}
+  .filter button{min-height:41px}
+  .filter button[aria-pressed=true] {gap:4px}
+  .filter button[aria-pressed=true]::after{content:attr(data-count);font-size:10px;font-weight:650;font-variant-numeric:tabular-nums}
+  .filter [data-do="filter:alle"][aria-pressed=true]::after{background:#12363720;border-radius:10px;min-width:15px;line-height:16px;padding-inline:3px}
+  #auswahl{row-gap:10px}
+  .bildzeile .probe{min-height:44px}
+}
+@media(max-width:365px){
+  #editor[data-panel=effekte]{--rand:9px;--spalt:8px}
+  .entdeckt .kopfzeile .marke b{width:20px;overflow:hidden}
+  .entdeckt .kopfzeile .marke b svg{flex:none}
+  #treffer{font-size:14px}
+  .suche{margin-left:0}
+  .filter button{font-size:11px}
+  .filter button[aria-pressed=true]:not([data-do="filter:alle"])::after{content:none}
+  .kartenname b{font-size:12.5px}
+  .kartenname b svg{display:none}
+  .bildzeile .symbol{padding-right:3px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  #editor[data-panel=anprobe]{height:100%}
+  .galeriekopf{position:relative;padding-block:9px}
+  .entdeckt #felder{scroll-padding-top:12px}
+  .vorschau{aspect-ratio:1.6}
+}
+@media(max-width:580px) and (max-height:520px) and (orientation:landscape){
+  #leiste button{padding:0 3px;white-space:normal}
+  #aktionen .typo{display:none}
+  #aktionen .zurueck{min-width:39px;padding:0}
+  #aktionen .zurueck span{display:none}
+}
